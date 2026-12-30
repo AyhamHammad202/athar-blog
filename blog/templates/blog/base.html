@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}أثر — مدونة شخصية{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'blog/bootstrap.css' %}">
+<link rel="stylesheet" href="{% static 'blog/site.css' %}">
+<script>if(localStorage.theme==='dark')document.documentElement.dataset.bsTheme='dark'</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<header><div class="wrap d-flex align-items-center">
+<a class="brand" href="/"> <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 44Q15 3 45 4L39 18 28 22 36 22Q28 36 13 36L34 13Q14 28 5 44"/></svg>أثر</a>
+<nav class="d-flex">
+{% with current=request.resolver_match.url_name %}
+<a href="/" {% if current == 'home' %}aria-current="page"{% endif %}>الرئيسية</a>
+<a href="/archive/" {% if current == 'archive' %}aria-current="page"{% endif %}>الأرشيف</a>
+<a href="/about/" {% if current == 'about' %}aria-current="page"{% endif %}>عن المدونة</a>
+{% endwith %}
+</nav>
+<div class="tools ms-auto d-flex align-items-center">
+<button aria-label="بحث" onclick="document.querySelector('dialog').showModal()"><svg><use href="#search"/></svg></button>
+<button aria-label="تبديل الوضع الليلي" onclick="localStorage.theme=document.documentElement.dataset.bsTheme=document.documentElement.dataset.bsTheme==='dark'?'light':'dark'">
+<svg viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg></button>
+</div>
+</div></header>
+<dialog><form action="/archive/" class="d-flex gap-2"><input class="form-control" name="q" aria-label="بحث في المقالات" placeholder="ابحث في المقالات…" required autofocus><button aria-label="بحث"><svg><use href="#search"/></svg></button><button type="button" aria-label="إغلاق" onclick="this.closest('dialog').close()">×</button></form></dialog>
+<main class="wrap">{% block body %}{% endblock %}</main>
+<footer class="wrap d-flex justify-content-between"><span>© أثر {% now 'Y' %}</span><a href="/admin/">إدارة المدونة</a></footer>
+</body></html>

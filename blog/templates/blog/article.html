@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} | أثر{% endblock %}
+{% block body %}
+<article>
+<a href="/">العودة إلى الرئيسية</a>
+<h1 dir="auto">{{ post.title }}</h1>
+{% include "blog/meta.html" %}
+<img src="{% static 'blog/' %}{{ post.cover }}.svg" alt="">
+<div class="prose" dir="auto">{{ post.content }}</div>
+</article>
+{% endblock %}

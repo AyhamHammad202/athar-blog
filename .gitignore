@@ -1,0 +1,6 @@
+.venv/
+.env
+.admin-password
+.pg/
+__pycache__/
+staticfiles/

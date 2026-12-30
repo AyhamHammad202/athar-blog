@@ -1,0 +1,2 @@
+<div class="meta"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time><span>•</span><svg><use href="#clock"/></svg>
+{% if post.minutes == 1 %}دقيقة واحدة{% elif post.minutes == 2 %}دقيقتان{% elif post.minutes < 11 %}{{ post.minutes }} دقائق{% else %}{{ post.minutes }} دقيقة{% endif %}</div>

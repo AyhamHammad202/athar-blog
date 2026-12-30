@@ -1,0 +1,42 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% load excerpts %}
+{% block body %}
+{% if featured %}
+<section class="hero">
+<img src="{% static 'blog/' %}{{ featured.cover }}.svg" alt="">
+<div class="copy">
+<div class="label">مقال مميز</div>
+<h1 dir="auto"><a href="{{ featured.get_absolute_url }}">{{ featured.title }}</a></h1>
+{% include "blog/meta.html" with post=featured %}
+<p dir="auto">{{ featured.content|first_line|truncatechars:98 }}</p>
+<a class="read" href="{{ featured.get_absolute_url }}">اقرأ المقال <svg><use href="#arrow"/></svg></a>
+</div>
+</section>
+{% endif %}
+{% if entries or not featured %}
+<div class="heading">
+<h2>{% if query %}نتائج البحث عن «{{ query }}»{% elif archive %}أرشيف المقالات{% else %}أحدث المقالات{% endif %}</h2>
+{% if not archive or query %}<a href="/archive/">كل المقالات <svg><use href="#arrow"/></svg></a>{% endif %}
+</div>
+<div class="row g-4">
+{% for post in entries %}
+<div class="col-12 col-md-6 col-lg-4">
+<a class="entry" href="{{ post.get_absolute_url }}">
+<img src="{% static 'blog/' %}{{ post.cover }}.svg" alt="">
+{% include "blog/meta.html" %}
+<h3 dir="auto">{{ post.title }}</h3>
+<p dir="auto">{{ post.content|first_line|truncatechars:90 }}</p>
+</a>
+</div>
+{% empty %}<p>لا توجد مقالات لعرضها.</p>{% endfor %}
+</div>
+{% endif %}
+{% if page.has_other_pages %}
+<nav class="d-flex gap-4 justify-content-center mt-5">
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ query|urlencode }}">السابق</a>{% endif %}
+<span>{{ page.number }} من {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ query|urlencode }}">التالي</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
