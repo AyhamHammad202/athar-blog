@@ -74,14 +74,13 @@ docker compose exec web python manage.py createsuperuser
 docker compose exec -T db pg_dump -U diary diary > backup.sql
 ```
 
-## استضافة مجانية: Render مع Neon
+## الاستضافة على Vercel مع Neon
 
-1. في https://neon.tech أنشئ مشروعاً في منطقة Frankfurt، ومن Connect خذ: المضيف، اسم القاعدة، المستخدم، وكلمة المرور.
-2. في https://render.com سجّل بحساب GitHub، ثم New ثم Blueprint، واختر هذا المستودع.
-3. أدخل القيم المطلوبة: `PGHOST` و`PGDATABASE` و`PGUSER` و`PGPASSWORD` من Neon، و`DJANGO_SUPERUSER_PASSWORD` كلمة مرور قوية لحساب `admin`.
-4. بعد البناء يعمل الموقع على العنوان الظاهر في Render، ولوحة الإدارة على `/admin/`.
+1. في https://vercel.com/new سجّل بحساب GitHub واستورد هذا المستودع.
+2. أضف متغيرات البيئة: `SECRET_KEY` (قيمة عشوائية طويلة)، `DEBUG=0`، `PGSSLMODE=require`، `PGHOST` و`PGDATABASE` و`PGUSER` و`PGPASSWORD` من Neon، و`DJANGO_SUPERUSER_PASSWORD` لحساب `admin`.
+3. اضغط Deploy. تُنشأ الجداول وحساب `admin` أثناء بناء نسخة الإنتاج.
 
-كل دفع إلى `main` يُنشر تلقائياً بعد نجاح اختبارات GitHub Actions. الخدمة المجانية تنام عند عدم الزيارة، فيتأخر أول طلب بعدها.
+كل دفع إلى `main` يُنشر تلقائياً. النطاقات المسموحة تلقائياً هي `*.vercel.app`، وأي نطاق خاص يُضاف إلى `ALLOWED_HOSTS`.
 
 ## الموارد
 

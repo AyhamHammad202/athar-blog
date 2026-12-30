@@ -23,8 +23,8 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.getenv("DEBUG") == "1"
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
-    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+if os.getenv("VERCEL"):
+    ALLOWED_HOSTS.append(".vercel.app")
 STATIC_ROOT = BASE_DIR / "staticfiles"
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
 # The app is only reachable through the Caddy proxy, which sets this header.
