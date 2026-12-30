@@ -74,6 +74,15 @@ docker compose exec web python manage.py createsuperuser
 docker compose exec -T db pg_dump -U diary diary > backup.sql
 ```
 
+## استضافة مجانية: Render مع Neon
+
+1. في https://neon.tech أنشئ مشروعاً في منطقة Frankfurt، ومن Connect خذ: المضيف، اسم القاعدة، المستخدم، وكلمة المرور.
+2. في https://render.com سجّل بحساب GitHub، ثم New ثم Blueprint، واختر هذا المستودع.
+3. أدخل القيم المطلوبة: `PGHOST` و`PGDATABASE` و`PGUSER` و`PGPASSWORD` من Neon، و`DJANGO_SUPERUSER_PASSWORD` كلمة مرور قوية لحساب `admin`.
+4. بعد البناء يعمل الموقع على العنوان الظاهر في Render، ولوحة الإدارة على `/admin/`.
+
+كل دفع إلى `main` يُنشر تلقائياً بعد نجاح اختبارات GitHub Actions. الخدمة المجانية تنام عند عدم الزيارة، فيتأخر أول طلب بعدها.
+
 ## الموارد
 
 - Bootstrap RTL 5.3.3 (MIT)
