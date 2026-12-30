@@ -1,5 +1,4 @@
 Django==5.2.20
-psycopg[binary]==3.3.11
 python-dotenv==1.2.5
-gunicorn==23.0.0
-whitenoise==6.9.0
+# Only needed with DB_ENGINE=postgresql
+psycopg[binary]==3.3.11

@@ -1,7 +1,5 @@
 .venv/
 .env
-.admin-password
-.pg/
+db.sqlite3
 __pycache__/
 staticfiles/
-db.sqlite3

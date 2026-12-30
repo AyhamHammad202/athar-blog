@@ -1,9 +1,0 @@
-.git
-.github
-.env
-.admin-password
-.venv
-.pg
-__pycache__
-staticfiles
-db.sqlite3

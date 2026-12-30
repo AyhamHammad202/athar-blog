@@ -23,13 +23,8 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.getenv("DEBUG") == "1"
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-if os.getenv("VERCEL"):
-    ALLOWED_HOSTS.append(".vercel.app")
 STATIC_ROOT = BASE_DIR / "staticfiles"
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
-# The app is only reachable through the Caddy proxy, which sets this header.
-if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
     "blog",
@@ -43,7 +38,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -75,15 +69,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# DB_ENGINE=sqlite stores everything in one file, for hosts without PostgreSQL.
-if os.getenv("DB_ENGINE") == "sqlite":
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
-else:
+# SQLite by default; set DB_ENGINE=postgresql to use PostgreSQL instead.
+if os.getenv("DB_ENGINE") == "postgresql":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -92,6 +79,13 @@ else:
             "PASSWORD": os.getenv("PGPASSWORD", ""),
             "HOST": os.getenv("PGHOST", "localhost"),
             "PORT": os.getenv("PGPORT", "5432"),
+        }
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
         }
     }
 
