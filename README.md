@@ -82,6 +82,21 @@ docker compose exec -T db pg_dump -U diary diary > backup.sql
 
 كل دفع إلى `main` يُنشر تلقائياً. النطاقات المسموحة تلقائياً هي `*.vercel.app`، وأي نطاق خاص يُضاف إلى `ALLOWED_HOSTS`.
 
+## الاستضافة المجانية على PythonAnywhere (SQLite)
+
+1. أنشئ حساباً مجانياً في https://www.pythonanywhere.com.
+2. من تبويب Web: ‏Add a new web app ثم Manual configuration ثم Python 3.12.
+3. من تبويب Files ارفع `athar.zip` إلى المجلد الرئيسي.
+4. من تبويب Consoles افتح Bash ونفّذ:
+
+```bash
+unzip -o athar.zip && cd athar && bash pythonanywhere_setup.sh
+```
+
+5. في تبويب Web اضبط Virtualenv على `/home/<username>/athar/.venv`، وفعّل Force HTTPS، ثم اضغط Reload.
+
+للتحديث: ارفع ملف zip جديداً وكرر الخطوة 4 ثم Reload. لا يُمس ملف `.env` ولا قاعدة البيانات `db.sqlite3`. خذ نسخة احتياطية من `db.sqlite3` دورياً، وجدّد الموقع من تبويب Web قبل انتهاء مدته.
+
 ## الموارد
 
 - Bootstrap RTL 5.3.3 (MIT)
